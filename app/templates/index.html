@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Text Editor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/monokai.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI Text Editor</h1>
+            <div class="controls">
+                <input type="text" id="filename" placeholder="filename.txt" value="document.txt">
+                <button onclick="saveDocument()">Save</button>
+                <button onclick="checkSyntax()">Check Syntax</button>
+                <button onclick="getAISuggestions()">AI Suggestions</button>
+                <select id="themeSelector" onchange="changeTheme()">
+                    <option value="default">Default Theme</option>
+                    <option value="monokai">Monokai</option>
+                    <option value="solarized">Solarized</option>
+                </select>
+                <input type="color" id="colorPicker" onchange="changeBackgroundColor()">
+            </div>
+        </header>
+
+        <div class="editor-container">
+            <textarea id="codeEditor"></textarea>
+        </div>
+
+        <div class="sidebar">
+            <h3>AI Suggestions</h3>
+            <div id="suggestions"></div>
+        </div>
+
+        <div class="status-bar">
+            <span id="status">Ready</span>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/javascript/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/clike/clike.min.js"></script>
+    <script src="{{ url_for('static', filename='js/editor.js') }}"></script>
+</body>
+</html>

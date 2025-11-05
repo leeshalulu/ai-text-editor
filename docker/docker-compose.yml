@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  ai-text-editor:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "5000:5000"
+    volumes:
+      - ../app:/app
+      - data_volume:/data
+    environment:
+      - FLASK_ENV=production
+      - SECRET_KEY=your-production-secret-key
+    restart: unless-stopped
+
+volumes:
+  data_volume:

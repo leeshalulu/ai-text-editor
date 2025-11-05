@@ -1,0 +1,5 @@
+[text_editor_servers]
+ai-text-editor-server ansible_host=65.0.183.214 ansible_user=ec2-user
+
+[text_editor_servers:vars]
+ansible_ssh_private_key_file=~/.ssh/server.pem
